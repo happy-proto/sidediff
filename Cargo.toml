@@ -25,7 +25,7 @@ crossterm = "0.29.0"
 ctrlc = "3.5.2"
 difftastic = { git = "https://github.com/happy-proto/difftastic.git" }
 encoding_rs = "0.8.42"
-gix = "0.87.1"
+gix = "0.91.0"
 kat = { git = "https://github.com/happy-proto/kat.git", default-features = false }
 libghostty-vt = { git = "https://github.com/uzaaft/libghostty-rs", default-features = false, optional = true }
 ratatui = "0.30.0"

@@ -931,7 +931,6 @@ fn render_record(
 
 fn gix_read_handle(shared: &gix::ThreadSafeRepository) -> gix::Repository {
     let mut repo = shared.to_thread_local();
-    // 0.87.1 的 replacement_objects_refs_prefix 默认关闭替换，且开关语义反向。
     // 统一禁用底层隐式替换，读取时应用本次加载显式取得的原生 replacement 映射。
     repo.objects.ignore_replacements = true;
     repo
@@ -950,7 +949,7 @@ fn gix_replacements(repo: &gix::Repository) -> Result<HashMap<gix::ObjectId, gix
         .unwrap_or_else(|| "refs/replace/".into());
     let references = repo.references()?;
     for reference in references.prefixed(prefix.as_bstr())? {
-        let reference = reference.map_err(anyhow::Error::from_boxed)?;
+        let reference = reference?;
         let name = reference.name().as_bstr();
         if let Some(suffix) = name.strip_prefix(prefix.as_slice())
             && let Ok(source) = gix::ObjectId::from_hex(suffix)
